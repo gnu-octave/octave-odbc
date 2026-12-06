@@ -43,10 +43,9 @@ function __load_odbc__ ()
       # no table stuff loaded yet
       p = {};
       
-      # attempt to load tabilicious, or datatypes if can
-      # we are doing this currently to make using tablicious and datatypes and sqlite as an
-      # optional requirement to get a table datatype
-      x = pkg("list", "tablicious", "datatypes", "sqlite");
+      # attempt to load datatypes.
+      # (optional requirement to get a table and row filter) datatypes
+      x = pkg("list", "datatypes");
 
       if !isempty(x)
         # any loaded already ?
@@ -61,6 +60,10 @@ function __load_odbc__ ()
           pkg("load", x{1}.name);
         endif
       endif
+    endif
+    if exist ("table") == 0
+      # warn that no table or rowfilter
+      warning("Could not load table or rowfilter functionality from the datatypes package")
     endif
   catch
     # do nothing

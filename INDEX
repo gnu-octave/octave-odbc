@@ -22,4 +22,4 @@ Database Operations
   connection.sqlupdate
   connection.update
 Support Functions
-  rowfilter
+  rowfilter = rowfilter is now part of datatypes
