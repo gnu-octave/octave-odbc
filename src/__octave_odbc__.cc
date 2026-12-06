@@ -781,7 +781,8 @@ octave_odbc::run (const std::string &query, octave_value &v)
       for (SQLSMALLINT c =1; c <= cols; c++)
         {
           coldata[c-1].resize(dim_vector(row, 1));
-          om.assign(col_name[c-1], octave_value(coldata[c-1]));
+          //om.assign(col_name[c-1], octave_value(coldata[c-1]));
+	  om.setfield(col_name[c-1], coldata[c-1]);
         }
       v = om;
     }

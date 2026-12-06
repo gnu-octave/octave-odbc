@@ -1414,90 +1414,90 @@ endclassdef
 %!xtest
 %! # test sqlread - using structure return format to ensure we know what we are getting
 %! tbl = db.sqlread("TestTable", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 3]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 3]);
 %! tbl = db.sqlread("TestTable", "MaxRows", 1, "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 1]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 1]);
 %! if exist("rowfilter")
 %!  filter = rowfilter("Id").Id > 1;
 %!  tbl = db.sqlread("TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
-%!  assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 2]);
+%!  assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
 %! endif
 
 %!xtest
 %! # test fetch
 %! tbl = db.fetch("SELECT * FROM TestTable", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 3]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 3]);
 %! tbl = db.fetch("SELECT * FROM TestTable", "MaxRows", 1, "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 1]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 1]);
 %! if exist("rowfilter")
 %!  filter = rowfilter("Id").Id > '1';
 %!  tbl = db.fetch("SELECT * FROM TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
-%!  assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 2]);
+%!  assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
 %! endif
 
 %!xtest
 %! # test select
 %! tbl = db.select("SELECT * FROM TestTable", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 3]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 3]);
 %! tbl = db.select("SELECT * FROM TestTable", "MaxRows", 1, "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 1]);
+%! assert([size(fieldnames(tbl),1), numel(tbl,1)], [2 1]);
 
 %!xtest
 %! t = struct("Id", [1;2], "Name", ['Name1';'Name2']);
 %! sqlwrite(db, "Test1", t);
 %! tbl = sqlread(db , "Test1", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 2]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
 
 %!xtest
 %! # write no data but have columns
 %! t = struct("Id", [], "Name", []);
 %! sqlwrite(db, "Testnodata", t);
 %! tbl = sqlread(db , "Testnodata", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 0]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 0]);
 
 %!xtest
 %! # test sqlupdate
 %! if exist("rowfilter")
 %!  tbl = db.select("SELECT * FROM TestTable WHERE Id=1");
-%!  assert(tbl.Name{1}, "Name1");
+%!  assert(tbl(1,:).Name, "Name1");
 %!  rf = rowfilter("Id");
 %!  rf = (rf.Id == 1);
 %!  data = struct("Name", {'Name11'});
 %!  db.sqlupdate("TestTable", data, rf);
 %!  tbl = db.select("SELECT * FROM TestTable WHERE Id=1");
-%!  assert(tbl.Name{1}, "Name11");
+%!  assert(tbl(1,:).Name, "Name11");
 %! endif
 
 %!xtest
 %! # test update
 %! tbl = db.select("SELECT * FROM TestTable WHERE Id=2");
-%! assert(tbl.Name{1}, "Name2");
+%! assert(tbl(1,:).Name, "Name2");
 %! data = struct("Name", {'Name22'});
 %! db.update("TestTable", {"Name"}, data, "WHERE Id=2");
 %! tbl = db.select("SELECT * FROM TestTable WHERE Id=2");
-%! assert(tbl.Name{1}, "Name22");
+%! assert(tbl(1,:).Name, "Name22");
 
 %!xtest
 %! # test inner join
 %! tbl = db.sqlinnerjoin("TestTable", "TestX", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [3 1]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [3 1]);
 %! tbl = db.sqlinnerjoin("TestTable", "TestX", "Keys", "Id", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [3 1]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [3 1]);
 %! tbl = db.sqlinnerjoin("TestTable", "TestX", "Keys", {"Id"}, "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [3 1]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [3 1]);
 %! tbl = db.sqlinnerjoin("TestTable", "TestX", "LeftKeys", "Name", "RightKeys", "Author", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [3 0]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [3 0]);
 %! tbl = db.sqlinnerjoin("TestTable", "TestX", "LeftKeys", {"Name"}, "RightKeys", {"Author"}, "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [3 0]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [3 0]);
 %! tbl = db.sqlinnerjoin("TestTable", "TestX", "LeftKeys", "Id", "RightKeys", "Id", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [3 1]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [3 1]);
 
 %!xtest
 %! # test outer join
 %! tbl = db.sqlouterjoin("TestTable", "TestX", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [3 3]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [3 3]);
 %! tbl = db.sqlouterjoin("TestTable", "TestX", "Keys", {"Id"}, "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [3 3]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [3 3]);
 
 %!xtest
 %! # test executeSQLScript
@@ -1518,20 +1518,20 @@ endclassdef
 %! db.AutoCommit = 'off';
 %! assert(db.AutoCommit, 'off');
 %! tbl = db.select("SELECT * FROM TestTable", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 3]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 3]);
 %! db.execute("INSERT INTO TestTable (Id,Name) VALUES (4, 'Name4');");
 %! tbl = db.select("SELECT * FROM TestTable", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 4]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 4]);
 %! rollback(db);
 %! tbl = db.select("SELECT * FROM TestTable", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 3]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 3]);
 %!
 %! db.execute("INSERT INTO TestTable (Id,Name) VALUES (4, 'Name4');");
 %! tbl = db.select("SELECT * FROM TestTable", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 4]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 4]);
 %! commit(db);
 %! tbl = db.select("SELECT * FROM TestTable", "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 4]);
+%! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 4]);
 %! db.AutoCommit = 'off';
 
 %!test
