@@ -44,7 +44,7 @@
 ## }
 ## @end example
 ##
-## @seealso{database, connection}
+## @seealso{database, odbcdb.connection}
 ## @end deftypefn
 
 function conn = odbc(databasename, varargin)
@@ -52,7 +52,7 @@ function conn = odbc(databasename, varargin)
     error ("Expected databasename or connect string as 1st agument");
   endif
 
-  conn = connection(databasename, varargin{:});
+  conn = odbcdb.connection(databasename, varargin{:});
 
 endfunction
 

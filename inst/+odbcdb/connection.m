@@ -1,4 +1,4 @@
-## Copyright (C) 2024 John Donoghue <john.donoghue@ieee.org>
+## Copyright (C) 2024-2026 John Donoghue <john.donoghue@ieee.org>
 ##
 ## This program is free software: you can redistribute it and/or modify it
 ## under the terms of the GNU General Public License as published by
@@ -16,7 +16,7 @@
 
 classdef connection < handle
   ## -*- texinfo -*-
-  ## @deftp {Class} connection
+  ## @deftp {Class} odbcdb.connection
   ## Connection class for a ODBC database connection
   ## @subsubheading Object Properties
   ## @table @asis
@@ -66,7 +66,7 @@ classdef connection < handle
   methods
     function this = connection (databasename, varargin)
       ## -*- texinfo -*-
-      ## @deftypefn {} {@var{conn} =} connection (@var{conn}, @var{varargs})
+      ## @deftypefn {} {@var{conn} =} odbcdb.connection (@var{conn}, @var{varargs})
       ## ODBC connection constructor
       ## @end deftypefn
 
@@ -741,7 +741,7 @@ classdef connection < handle
       ## }
       ## @end example
       ##
-      ## @seealso{database, connection}
+      ## @seealso{database, odbc.connection}
       ## @end deftypefn
 
       if !ischar(query)
@@ -776,12 +776,11 @@ classdef connection < handle
             error ("Expected VariableNamingRule property value to be 'preserve' or 'modify'");
           endif
           # TODO
-          #
         elseif strcmp(n, "RowFilter")
           if !isa(v, "rowfilter") && !isa(v, "dbrowfilter")
             error ("Expected RowFilter to be a rowfilter class");
           endif
-          rowfilter = v;
+          rowfilter = odbcdb.__rowfilter_to_str__(v);
         else
           error ("Unknown property name '%s'", n);
         endif
@@ -1163,6 +1162,8 @@ classdef connection < handle
         error ("Expected table or struct data");
       endif
 
+      filter = odbcdb.__rowfilter_to_str__(filter);
+
       for i = 1:2:nargin-4
         propname = tolower (varargin{i});
         propvalue = varargin{i+1};
@@ -1392,14 +1393,14 @@ classdef connection < handle
 endclassdef
 
 %!shared dbname, db
-%! # test connection, isopen, properties and execute
+%! # test odbc.connection, isopen, properties and execute
 %! # assumes we have a Sqlite3 driver installed
 %! dbname = tempname;
 %! db = [];
 %! if ispc
-%! db = connection(["driver={SQLite3 ODBC Driver};Database=" dbname ';']);
+%! db = odbcdb.connection(["driver={SQLite3 ODBC Driver};Database=" dbname ';']);
 %! else
-%! db = connection(["driver=SQLite3;Database=" dbname ';']);
+%! db = odbcdb.connection(["driver=SQLite3;Database=" dbname ';']);
 %! endif
 %! assert(isopen(db));
 %! assert(db.Type, 'ODBC Connection Object');
@@ -1416,9 +1417,11 @@ endclassdef
 %! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 3]);
 %! tbl = db.sqlread("TestTable", "MaxRows", 1, "DataReturnFormat", "structure");
 %! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 1]);
-%! filter = rowfilter("Id") > 1;
-%! tbl = db.sqlread("TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 2]);
+%! if exist("rowfilter")
+%!  filter = rowfilter("Id").Id > 1;
+%!  tbl = db.sqlread("TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
+%!  assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 2]);
+%! endif
 
 %!xtest
 %! # test fetch
@@ -1426,9 +1429,11 @@ endclassdef
 %! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 3]);
 %! tbl = db.fetch("SELECT * FROM TestTable", "MaxRows", 1, "DataReturnFormat", "structure");
 %! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 1]);
-%! filter = rowfilter("Id") > '1';
-%! tbl = db.fetch("SELECT * FROM TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
-%! assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 2]);
+%! if exist("rowfilter")
+%!  filter = rowfilter("Id").Id > '1';
+%!  tbl = db.fetch("SELECT * FROM TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
+%!  assert([size(fieldnames(tbl),1), size(tbl.Id,1)], [2 2]);
+%! endif
 
 %!xtest
 %! # test select
@@ -1452,14 +1457,16 @@ endclassdef
 
 %!xtest
 %! # test sqlupdate
-%! tbl = db.select("SELECT * FROM TestTable WHERE Id=1");
-%! assert(tbl.Name{1}, "Name1");
-%! rf = rowfilter("Id");
-%! rf = (rf.Id == 1);
-%! data = struct("Name", {'Name11'});
-%! db.sqlupdate("TestTable", data, rf);
-%! tbl = db.select("SELECT * FROM TestTable WHERE Id=1");
-%! assert(tbl.Name{1}, "Name11");
+%! if exist("rowfilter")
+%!  tbl = db.select("SELECT * FROM TestTable WHERE Id=1");
+%!  assert(tbl.Name{1}, "Name1");
+%!  rf = rowfilter("Id");
+%!  rf = (rf.Id == 1);
+%!  data = struct("Name", {'Name11'});
+%!  db.sqlupdate("TestTable", data, rf);
+%!  tbl = db.select("SELECT * FROM TestTable WHERE Id=1");
+%!  assert(tbl.Name{1}, "Name11");
+%! endif
 
 %!xtest
 %! # test update

@@ -2,24 +2,24 @@ octave-odbc >> Octave ODBC Toolkit
 ODBC connection
   database
   odbc
-  connection
+  odbcdb.connection
   listDataSources
   configureODBCDataSource
   connection.sqlfind
 Importing Data
-  connection.fetch
-  connection.sqlinnerjoin
-  connection.sqlouterjoin
-  connection.sqlread
-  connection.select
-  connection.executeSQLScript
+  odbcdb.connection.fetch
+  odbcdb.connection.sqlinnerjoin
+  odbcdb.connection.sqlouterjoin
+  odbcdb.connection.sqlread
+  odbcdb.connection.select
+  odbcdb.connection.executeSQLScript
 Exporting Data
-  connection.sqlwrite
+  odbcdb.connection.sqlwrite
 Database Operations
-  connection.commit
-  connection.execute
-  connection.rollback
-  connection.sqlupdate
-  connection.update
+  odbcdb.connection.commit
+  odbcdb.connection.execute
+  odbcdb.connection.rollback
+  odbcdb.connection.sqlupdate
+  odbcdb.connection.update
 Support Functions
   rowfilter = rowfilter is now part of datatypes
