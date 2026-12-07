@@ -5,7 +5,7 @@ ODBC connection
   odbcdb.connection
   listDataSources
   configureODBCDataSource
-  connection.sqlfind
+  odbcdb.connection.sqlfind
 Importing Data
   odbcdb.connection.fetch
   odbcdb.connection.sqlinnerjoin
