@@ -39,3 +39,6 @@ function __unload_odbc__ ()
   end_try_catch
 
 endfunction
+
+%!test
+%! # Private function - no test
