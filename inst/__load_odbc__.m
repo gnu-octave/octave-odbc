@@ -63,7 +63,11 @@ function __load_odbc__ ()
     endif
     if exist ("table") == 0
       # warn that no table or rowfilter
-      warning("Could not load table or rowfilter functionality from the datatypes package")
+      persistent warned = false;
+      if (! warned)
+        warned = true;
+        warning("odbc:no-datatypes", "Could not load table or rowfilter functionality from the datatypes package");
+      endif
     endif
   catch
     # do nothing
