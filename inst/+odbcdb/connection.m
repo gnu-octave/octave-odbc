@@ -713,6 +713,8 @@ classdef connection < handle
       ##   String value 'preserve' (default) or 'modify' to flag renaming of variable names (currently ignored)
       ##  @item RowFilter
       ##   rowfilter object to filter results
+      ##  @item DataReturnFormat
+      ##   Format used to return data in ('table', 'structure', 'cellarray')
       ##  @end table
       ## @end table
       ##
@@ -913,6 +915,8 @@ classdef connection < handle
       ##   String value 'preserve' (default) or 'modify' to flag renaming of variable names (currently ignored)
       ##  @item RowFilter
       ##   rowfilter object to filter results
+      ##  @item DataReturnFormat
+      ##   Format used to return data in ('table', 'structure', 'cellarray')
       ##  @end table
       ## @end table
       ##
