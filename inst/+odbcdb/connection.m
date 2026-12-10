@@ -1417,7 +1417,7 @@ endclassdef
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 3]);
 %! tbl = db.sqlread("TestTable", "MaxRows", 1, "DataReturnFormat", "structure");
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 1]);
-%! if exist("rowfilter")
+%! if exist("rowfilter", "class")
 %!  filter = rowfilter("Id").Id > 1;
 %!  tbl = db.sqlread("TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
 %!  assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
@@ -1429,7 +1429,7 @@ endclassdef
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 3]);
 %! tbl = db.fetch("SELECT * FROM TestTable", "MaxRows", 1, "DataReturnFormat", "structure");
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 1]);
-%! if exist("rowfilter")
+%! if exist("rowfilter", "class")
 %!  filter = rowfilter("Id").Id > '1';
 %!  tbl = db.fetch("SELECT * FROM TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
 %!  assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
@@ -1457,7 +1457,7 @@ endclassdef
 
 %!xtest
 %! # test sqlupdate
-%! if exist("rowfilter")
+%! if exist("rowfilter", "class")
 %!  tbl = db.select("SELECT * FROM TestTable WHERE Id=1");
 %!  assert(tbl(1,:).Name, "Name1");
 %!  rf = rowfilter("Id");
