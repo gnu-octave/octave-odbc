@@ -21,6 +21,10 @@ function s = __rowfilter_to_str__(rf)
     if !isempty(rf)
       s = char(rf);
     endif
+  elseif isa(rf, "mysqldb.rowfilter")
+    if !isempty(rf)
+      s = char(rf);
+    endif
   elseif isa(rf, "rowfilter")
     if ismethod (rf, "expressionTree")
       tree = expressionTree(rf);
@@ -28,7 +32,7 @@ function s = __rowfilter_to_str__(rf)
         s = __rowfilter_tree_to_str__(tree);
       endif
     else
-      warning ("rowfilter doest have an expressionTree function - an old function? - rowfilter is being ignored")
+      warning ("odbc-no-datatypes", "rowfilter doest have an expressionTree function - an old function? - rowfilter is being ignored")
       s = "";
     endif
   elseif ichar(rf)
