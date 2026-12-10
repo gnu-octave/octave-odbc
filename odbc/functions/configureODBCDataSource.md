@@ -2,7 +2,7 @@
 layout: "default"
 permalink: "/functions/23_configureODBCDataSource/"
 pkg_name: "odbc"
-pkg_version: "0.0.7"
+pkg_version: "0.0.8"
 pkg_description: "Basic Octave implementation for ODBC database functionality"
 title: "Odbc Toolkit - configureODBCDataSource"
 category: "Support Functions"

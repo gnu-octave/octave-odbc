@@ -2,7 +2,7 @@
 layout: "default"
 permalink: "/functions/8_database/"
 pkg_name: "odbc"
-pkg_version: "0.0.7"
+pkg_version: "0.0.8"
 pkg_description: "Basic Octave implementation for ODBC database functionality"
 title: "Odbc Toolkit - database"
 category: "Support Functions"

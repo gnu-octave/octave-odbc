@@ -2,7 +2,7 @@
 layout: "default"
 permalink: "/functions/4_odbc/"
 pkg_name: "odbc"
-pkg_version: "0.0.7"
+pkg_version: "0.0.8"
 pkg_description: "Basic Octave implementation for ODBC database functionality"
 title: "Odbc Toolkit - odbc"
 category: "Support Functions"
@@ -76,5 +76,5 @@ navigation:
  </pre></div>
 
 
-<p><strong class="strong">See also:</strong> database, connection.
+<p><strong class="strong">See also:</strong> database, odbcdb.connection.
  </p></dd></dl>

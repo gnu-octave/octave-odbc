@@ -3,7 +3,7 @@ layout: "default"
 permalink: "/news/"
 title: "Odbc Toolkit - News"
 pkg_name: "odbc"
-version: "0.0.7"
+version: "0.0.8"
 description: "Basic Octave implementation for ODBC database functionality"
 navigation:
 - id: "overview"
@@ -19,6 +19,17 @@ navigation:
   url: "/manual"
 ---
 <pre>
+Summary of important user-visible changes for odbc 0.0.8:
+-------------------------------------------------------------------
+
+ ** Use datatypes for table and rowfilter
+
+ ** connection type is name odbc.connection
+
+ ** Allow DataReturnFormat propertu in sqlread and fetch
+
+ ** Minor Octave 12 compatibility updates
+
 Summary of important user-visible changes for odbc 0.0.7:
 -------------------------------------------------------------------
 

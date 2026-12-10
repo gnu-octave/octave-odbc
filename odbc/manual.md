@@ -3,7 +3,7 @@ layout: "default"
 permalink: "/manual/"
 title: "Odbc Toolkit - Manual"
 pkg_name: "odbc"
-version: "0.0.7"
+version: "0.0.8"
 description: "Basic Octave implementation for ODBC database functionality"
 navigation:
 - id: "overview"
@@ -52,11 +52,11 @@ navigation:
     <li><a id="toc-ODBC-connection" href="#ODBC-connection">3.1 ODBC connection</a>
     <ul class="toc-numbered-mark">
       <li><a id="toc-configureODBCDataSource" href="#configureODBCDataSource">3.1.1 configureODBCDataSource</a></li>
-      <li><a id="toc-connection" href="#connection">3.1.2 connection</a></li>
-      <li><a id="toc-sqlfind" href="#sqlfind">3.1.3 sqlfind</a></li>
-      <li><a id="toc-database" href="#database">3.1.4 database</a></li>
-      <li><a id="toc-listDataSources" href="#listDataSources">3.1.5 listDataSources</a></li>
-      <li><a id="toc-odbc" href="#odbc">3.1.6 odbc</a></li>
+      <li><a id="toc-database" href="#database">3.1.2 database</a></li>
+      <li><a id="toc-listDataSources" href="#listDataSources">3.1.3 listDataSources</a></li>
+      <li><a id="toc-odbc" href="#odbc">3.1.4 odbc</a></li>
+      <li><a id="toc-connection" href="#connection">3.1.5 connection</a></li>
+      <li><a id="toc-sqlfind" href="#sqlfind">3.1.6 sqlfind</a></li>
     </ul></li>
     <li><a id="toc-Importing-Data" href="#Importing-Data">3.2 Importing Data</a>
     <ul class="toc-numbered-mark">
@@ -112,7 +112,7 @@ to successfully install the toolkit.
 the octave-odbc website using the following command within <abbr class="acronym">GNU</abbr> Octave:
 </p>
 <div class="example">
-<pre class="example-preformatted">pkg install https://github.com/gnu-octave/octave-odbc/releases/download/v0.0.7/octave-odbc-0.0.7.tar.gz
+<pre class="example-preformatted">pkg install https://github.com/gnu-octave/octave-odbc/releases/download/v0.0.8/octave-odbc-0.0.8.tar.gz
 </pre></div>
 <p>On Octave 7.2 and later, the package can be installed using the following command within
 <abbr class="acronym">GNU</abbr> Octave:
@@ -130,7 +130,7 @@ the octave-odbc website using the following command within <abbr class="acronym"
 <abbr class="acronym">GNU</abbr> Octave, the package can be installed using the following command within <abbr class="acronym">GNU</abbr> Octave:
 </p>
 <div class="example">
-<pre class="example-preformatted">pkg install octave-odbc-0.0.7.tar.gz
+<pre class="example-preformatted">pkg install octave-odbc-0.0.8.tar.gz
 </pre></div>
 </div>
 <div class="section-level-extent" id="Loading">
@@ -145,8 +145,8 @@ the toolkit must be loaded using the pkg load command:
 <p>The toolkit must be loaded on each <abbr class="acronym">GNU</abbr> Octave session.
 </p>
 <p>During load of the toolkit, if a table class/function is not available,
-the toolkit will also load the tablicious or datatypes toolkit (if available)
-to provide table support.
+the toolkit will also load the datatypes toolkit (if available)
+to provide table and rowfilter support.
 </p>
 <hr>
 </div>
@@ -240,11 +240,104 @@ close(conn)
 <p><strong class="strong">See also:</strong> listDataSources.
 </p></dd></dl>
 </div>
+<div class="subsection-level-extent" id="database">
+<h4 class="subsection">3.1.2 database</h4>
+<a class="index-entry-id" id="index-database"></a>
+<dl class="first-deftypefn def-block">
+<dt class="deftypefn def-line" id="index-database-1"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">database</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>)</code></span></dt>
+<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-database-2"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">database</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>, <var class="var">propertyname</var>, <var class="var">propertyvalue</var> &hellip;)</code></span></dt>
+<dd><p>Create a odbc database connection
+</p>
+<h4 class="subsubheading" id="Inputs-1">Inputs</h4>
+<dl class="table">
+<dt><code class="code"><var class="var">dbname</var></code></dt>
+<dd><p>ODBC DSN connection name, or connection string
+</p></dd>
+<dt><code class="code"><var class="var">username</var></code></dt>
+<dd><p>Username for connecting to database.
+</p></dd>
+<dt><code class="code"><var class="var">password</var></code></dt>
+<dd><p>Password for connecting to database.
+</p></dd>
+</dl>
+<h4 class="subsubheading" id="Outputs-1">Outputs</h4>
+<dl class="table">
+<dt><code class="code"><var class="var">conn</var></code></dt>
+<dd><p>A connection object for the connected database
+</p></dd>
+</dl>
+<h4 class="subsubheading" id="Examples">Examples</h4>
+<p>Open a a preconfigured default database, using blank username and password.
+</p><div class="example">
+<pre class="example-preformatted"><code class="code">
+ db = database(&quot;default&quot;, &quot;&quot;, &quot;&quot;);
+ </code>
+</pre></div>
+<p><strong class="strong">See also:</strong> odbc, connection.
+</p></dd></dl>
+</div>
+<div class="subsection-level-extent" id="listDataSources">
+<h4 class="subsection">3.1.3 listDataSources</h4>
+<a class="index-entry-id" id="index-listDataSources"></a>
+<dl class="first-deftypefn def-block">
+<dt class="deftypefn def-line" id="index-listDataSources-1"><span><code class="def-type"><var class="var">src</var> =</code> <strong class="def-name">listDataSources</strong> <code class="def-code-arguments">()</code></span></dt>
+<dd><p>List available odbc datasources
+</p>
+<h4 class="subsubheading" id="Inputs-2">Inputs</h4>
+<p>None
+</p>
+<h4 class="subsubheading" id="Outputs-2">Outputs</h4>
+<dl class="table">
+<dt><code class="code"><var class="var">src</var></code></dt>
+<dd><p>A table or cell structure of available data sources. The result contains fields for
+ Name, DriverType and Vendor.
+</p></dd>
+</dl>
+<p><strong class="strong">See also:</strong> odbc, database.
+</p></dd></dl>
+</div>
+<div class="subsection-level-extent" id="odbc">
+<h4 class="subsection">3.1.4 odbc</h4>
+<a class="index-entry-id" id="index-odbc"></a>
+<dl class="first-deftypefn def-block">
+<dt class="deftypefn def-line" id="index-odbc-1"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">odbc</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>)</code></span></dt>
+<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-odbc-2"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">odbc</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>, <var class="var">propertyname</var>, <var class="var">propertyvalue</var> &hellip;)</code></span></dt>
+<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-odbc-3"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">odbc</strong> <code class="def-code-arguments">(<var class="var">dsnconnectstr</var>)</code></span></dt>
+<dd><p>Create an ODBC database connection
+</p>
+<h4 class="subsubheading" id="Inputs-3">Inputs</h4>
+<dl class="table">
+<dt><code class="code"><var class="var">dbname</var></code></dt>
+<dd><p>ODBC DSN connection name, or connection string
+</p></dd>
+<dt><code class="code"><var class="var">username</var></code></dt>
+<dd><p>Username for connecting to database.
+</p></dd>
+<dt><code class="code"><var class="var">password</var></code></dt>
+<dd><p>Password for connecting to database.
+</p></dd>
+</dl>
+<h4 class="subsubheading" id="Outputs-3">Outputs</h4>
+<dl class="table">
+<dt><code class="code"><var class="var">conn</var></code></dt>
+<dd><p>A connection object for the connected database
+</p></dd>
+</dl>
+<h4 class="subsubheading" id="Examples-1">Examples</h4>
+<p>Open a preconfigured default database, using blank username and password.
+</p><div class="example">
+<pre class="example-preformatted"><code class="code">
+ db = odbc(&quot;default&quot;, &quot;&quot;, &quot;&quot;);
+ </code>
+</pre></div>
+<p><strong class="strong">See also:</strong> database, odbcdb.connection.
+</p></dd></dl>
+</div>
 <div class="subsection-level-extent" id="connection">
-<h4 class="subsection">3.1.2 connection</h4>
+<h4 class="subsection">3.1.5 connection</h4>
 <a class="index-entry-id" id="index-connection"></a>
 <dl class="first-deftp def-block">
-<dt class="deftp def-line" id="index-connection-1"><span class="category-def">Class: </span><span><strong class="def-name">connection</strong></span></dt>
+<dt class="deftp def-line" id="index-odbcdb_002econnection"><span class="category-def">Class: </span><span><strong class="def-name">odbcdb.connection</strong></span></dt>
 <dd><p>Connection class for a ODBC database connection
 </p><h4 class="subsubheading" id="Object-Properties">Object Properties</h4>
 <dl class="table">
@@ -279,14 +372,14 @@ close(conn)
 </p></dd></dl>
 </div>
 <div class="subsection-level-extent" id="sqlfind">
-<h4 class="subsection">3.1.3 sqlfind</h4>
+<h4 class="subsection">3.1.6 sqlfind</h4>
 <a class="index-entry-id" id="index-sqlfind"></a>
 <dl class="first-deftypefn def-block">
 <dt class="deftypefn def-line" id="index-sqlfind-1"><span><code class="def-type"><var class="var">data</var> =</code> <strong class="def-name">sqlfind</strong> <code class="def-code-arguments">(<var class="var">conn</var>, <var class="var">pattern</var>)</code></span></dt>
 <dt class="deftypefnx def-cmd-deftypefn def-line" id="index-sqlfind-2"><span><code class="def-type"><var class="var">data</var> =</code> <strong class="def-name">sqlfind</strong> <code class="def-code-arguments">(<var class="var">conn</var>, <var class="var">pattern</var>, <var class="var">propertyname</var>, <var class="var">propertyvalue</var> &hellip;)</code></span></dt>
 <dd><p>Find information about table types in a database.
 </p>
-<h4 class="subsubheading" id="Inputs-1">Inputs</h4>
+<h4 class="subsubheading" id="Inputs-4">Inputs</h4>
 <dl class="table">
 <dt><var class="var">conn</var></dt>
 <dd><p>Currently open database.
@@ -308,14 +401,14 @@ close(conn)
 </dl>
 <p>Note: Currently the property values are not used in the filter process.
 </p>
-<h4 class="subsubheading" id="Outputs-1">Outputs</h4>
+<h4 class="subsubheading" id="Outputs-4">Outputs</h4>
 <dl class="table">
 <dt><var class="var">data</var></dt>
 <dd><p>a table containing the query result. Table columns are
  &rsquo;Catalog&rsquo;, &rsquo;Schema&rsquo;, &rsquo;Table&rsquo;, &rsquo;Columns&rsquo;, &rsquo;Type&rsquo;.
 </p></dd>
 </dl>
-<h4 class="subsubheading" id="Examples">Examples</h4>
+<h4 class="subsubheading" id="Examples-2">Examples</h4>
 <p>Show all tables in the database.
 </p><div class="example">
 <pre class="example-preformatted"><code class="code">
@@ -335,99 +428,6 @@ close(conn)
  </code>
 </pre></div>
 <p><strong class="strong">See also:</strong> database, sqlread.
-</p></dd></dl>
-</div>
-<div class="subsection-level-extent" id="database">
-<h4 class="subsection">3.1.4 database</h4>
-<a class="index-entry-id" id="index-database"></a>
-<dl class="first-deftypefn def-block">
-<dt class="deftypefn def-line" id="index-database-1"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">database</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>)</code></span></dt>
-<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-database-2"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">database</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>, <var class="var">propertyname</var>, <var class="var">propertyvalue</var> &hellip;)</code></span></dt>
-<dd><p>Create a odbc database connection
-</p>
-<h4 class="subsubheading" id="Inputs-2">Inputs</h4>
-<dl class="table">
-<dt><code class="code"><var class="var">dbname</var></code></dt>
-<dd><p>ODBC DSN connection name, or connection string
-</p></dd>
-<dt><code class="code"><var class="var">username</var></code></dt>
-<dd><p>Username for connecting to database.
-</p></dd>
-<dt><code class="code"><var class="var">password</var></code></dt>
-<dd><p>Password for connecting to database.
-</p></dd>
-</dl>
-<h4 class="subsubheading" id="Outputs-2">Outputs</h4>
-<dl class="table">
-<dt><code class="code"><var class="var">conn</var></code></dt>
-<dd><p>A connection object for the connected database
-</p></dd>
-</dl>
-<h4 class="subsubheading" id="Examples-1">Examples</h4>
-<p>Open a a preconfigured default database, using blank username and password.
-</p><div class="example">
-<pre class="example-preformatted"><code class="code">
- db = database(&quot;default&quot;, &quot;&quot;, &quot;&quot;);
- </code>
-</pre></div>
-<p><strong class="strong">See also:</strong> odbc, connection.
-</p></dd></dl>
-</div>
-<div class="subsection-level-extent" id="listDataSources">
-<h4 class="subsection">3.1.5 listDataSources</h4>
-<a class="index-entry-id" id="index-listDataSources"></a>
-<dl class="first-deftypefn def-block">
-<dt class="deftypefn def-line" id="index-listDataSources-1"><span><code class="def-type"><var class="var">src</var> =</code> <strong class="def-name">listDataSources</strong> <code class="def-code-arguments">()</code></span></dt>
-<dd><p>List available odbc datasources
-</p>
-<h4 class="subsubheading" id="Inputs-3">Inputs</h4>
-<p>None
-</p>
-<h4 class="subsubheading" id="Outputs-3">Outputs</h4>
-<dl class="table">
-<dt><code class="code"><var class="var">src</var></code></dt>
-<dd><p>A table or cell structure of available data sources. The result contains fields for
- Name, DriverType and Vendor.
-</p></dd>
-</dl>
-<p><strong class="strong">See also:</strong> odbc, database.
-</p></dd></dl>
-</div>
-<div class="subsection-level-extent" id="odbc">
-<h4 class="subsection">3.1.6 odbc</h4>
-<a class="index-entry-id" id="index-odbc"></a>
-<dl class="first-deftypefn def-block">
-<dt class="deftypefn def-line" id="index-odbc-1"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">odbc</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>)</code></span></dt>
-<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-odbc-2"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">odbc</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>, <var class="var">propertyname</var>, <var class="var">propertyvalue</var> &hellip;)</code></span></dt>
-<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-odbc-3"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">odbc</strong> <code class="def-code-arguments">(<var class="var">dsnconnectstr</var>)</code></span></dt>
-<dd><p>Create an ODBC database connection
-</p>
-<h4 class="subsubheading" id="Inputs-4">Inputs</h4>
-<dl class="table">
-<dt><code class="code"><var class="var">dbname</var></code></dt>
-<dd><p>ODBC DSN connection name, or connection string
-</p></dd>
-<dt><code class="code"><var class="var">username</var></code></dt>
-<dd><p>Username for connecting to database.
-</p></dd>
-<dt><code class="code"><var class="var">password</var></code></dt>
-<dd><p>Password for connecting to database.
-</p></dd>
-</dl>
-<h4 class="subsubheading" id="Outputs-4">Outputs</h4>
-<dl class="table">
-<dt><code class="code"><var class="var">conn</var></code></dt>
-<dd><p>A connection object for the connected database
-</p></dd>
-</dl>
-<h4 class="subsubheading" id="Examples-2">Examples</h4>
-<p>Open a preconfigured default database, using blank username and password.
-</p><div class="example">
-<pre class="example-preformatted"><code class="code">
- db = odbc(&quot;default&quot;, &quot;&quot;, &quot;&quot;);
- </code>
-</pre></div>
-<p><strong class="strong">See also:</strong> database, connection.
 </p></dd></dl>
 <hr>
 </div>
@@ -486,6 +486,9 @@ close(conn)
 <dt>RowFilter</dt>
 <dd><p>rowfilter object to filter results
   </p></dd>
+<dt>DataReturnFormat</dt>
+<dd><p>Format used to return data in (&rsquo;table&rsquo;, &rsquo;structure&rsquo;, &rsquo;cellarray&rsquo;)
+  </p></dd>
 </dl>
 </dd>
 </dl>
@@ -512,7 +515,7 @@ close(conn)
  data = fetch(db, 'SELECT * FROM TestTable', &quot;MaxRows&quot;, 5);
  </code>
 </pre></div>
-<p><strong class="strong">See also:</strong> database, connection.
+<p><strong class="strong">See also:</strong> database, odbc.connection.
 </p></dd></dl>
 </div>
 <div class="subsection-level-extent" id="select">
@@ -693,6 +696,9 @@ close(conn)
   </p></dd>
 <dt>RowFilter</dt>
 <dd><p>rowfilter object to filter results
+  </p></dd>
+<dt>DataReturnFormat</dt>
+<dd><p>Format used to return data in (&rsquo;table&rsquo;, &rsquo;structure&rsquo;, &rsquo;cellarray&rsquo;)
   </p></dd>
 </dl>
 </dd>
@@ -948,42 +954,8 @@ close(conn)
 <div class="subsection-level-extent" id="rowfilter">
 <h4 class="subsection">3.5.1 rowfilter</h4>
 <a class="index-entry-id" id="index-rowfilter"></a>
-<dl class="first-deftypefn def-block">
-<dt class="deftypefn def-line" id="index-rowfilter_0028C_0029"><span><code class="def-type"><var class="var">rowfilt</var> =</code> <strong class="def-name">rowfilter(<var class="var">C</var>)</strong></span></dt>
-<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-rowfilter_0028T_0029"><span><code class="def-type"><var class="var">rowfilt</var> =</code> <strong class="def-name">rowfilter(<var class="var">T</var>)</strong></span></dt>
-<dd><p>Create an unconstrained rowfilter object with columns names.
+<p>rowfilter is now part of datatypes
 </p>
-<h4 class="subsubheading" id="Inputs-17">Inputs</h4>
-<dl class="table">
-<dt><var class="var">C</var></dt>
-<dd><p>A column name, cell array of column names.
-</p></dd>
-<dt><var class="var">T</var></dt>
-<dd><p>A table to use for column names.
-</p></dd>
-</dl>
-<h4 class="subsubheading" id="Outputs-17">Outputs</h4>
-<dl class="table">
-<dt><var class="var">rowfilt</var></dt>
-<dd><p>a rowfilter object
-</p></dd>
-</dl>
-<h4 class="subsubheading" id="Object-Properties-1">Object Properties</h4>
-<p>Object properties are the names of the columns on creation of the filter.
-</p>
-<p>Constraints can be set on a specific field of the filter by setting a
- comparison value for the variable name.
-</p>
-<h4 class="subsubheading" id="Examples-9">Examples</h4>
-<div class="example">
-<pre class="example-preformatted"><code class="code">
- # create a rowfilter with 2 columns
- rf = rowfilter({'Column1', 'Column2'});
- # add a constraint for Column1 &gt; 10
- rfc = rf.Column1 &gt; 10
- </code>
-</pre></div>
-</dd></dl>
 <hr>
 </div>
 </div>
@@ -1651,7 +1623,7 @@ first, please read <a class="url" href="http://www.gnu.org/philosophy/why-not-lg
 <h2 class="unnumbered" id="Index-1">Index</h2>
  
 <div class="printindex cp-printindex">
-<table class="cp-letters-header-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Index_cp_letter-B"><b>B</b></a>
+<table class="index-letters-header-printindex cp-letters-header-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Index_cp_letter-B"><b>B</b></a>
  &nbsp; 
 <a class="summary-letter-printindex" href="#Index_cp_letter-C"><b>C</b></a>
  &nbsp; 
@@ -1676,71 +1648,70 @@ first, please read <a class="url" href="http://www.gnu.org/philosophy/why-not-lg
 <a class="summary-letter-printindex" href="#Index_cp_letter-W"><b>W</b></a>
  &nbsp; 
 </td></tr></table>
-<table class="cp-entries-printindex">
-<tr><td></td><th class="entries-header-printindex">Index Entry</th><th class="sections-header-printindex">Section</th></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-B">B</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Basic-Usage-Overview">Basic Usage Overview</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-C">C</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Close-the-database">Close the database</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-commit">commit</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-configureODBCDataSource">configureODBCDataSource</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-connection">connection</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-copyright">copyright</a></td><td class="printindex-index-section"><a href="#Copying">Copying</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-D">D</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-database">database</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Database-Configuration">Database Configuration</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Database-Connection">Database Connection</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Database-Operations">Database Operations</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-E">E</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-execute">execute</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-executeSQLScript">executeSQLScript</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Exporting-Data">Exporting Data</a></td><td class="printindex-index-section"><a href="#Exporting-Data">Exporting Data</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-F">F</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-fetch">fetch</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Function-Reference">Function Reference</a></td><td class="printindex-index-section"><a href="#Function-Reference">Function Reference</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-I">I</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Importing-Data">Importing Data</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Installing-and-loading">Installing and loading</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-L">L</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-listDataSources">listDataSources</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Loading">Loading</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-O">O</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-odbc">odbc</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-ODBC-connection">ODBC connection</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Off_002dline-install">Off-line install</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Online-install">Online install</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-R">R</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Read-a-table">Read a table</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-rollback">rollback</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-rowfilter">rowfilter</a></td><td class="printindex-index-section"><a href="#Support-Functions">Support Functions</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-S">S</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-select">select</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlfind">sqlfind</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlinnerjoin">sqlinnerjoin</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlouterjoin">sqlouterjoin</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlread">sqlread</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlupdate">sqlupdate</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlwrite">sqlwrite</a></td><td class="printindex-index-section"><a href="#Exporting-Data">Exporting Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Support-Functions">Support Functions</a></td><td class="printindex-index-section"><a href="#Support-Functions">Support Functions</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-U">U</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-update">update</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-W">W</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-warranty">warranty</a></td><td class="printindex-index-section"><a href="#Copying">Copying</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
+<table class="index-entries-printindex cp-entries-printindex">
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-B">B</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Basic-Usage-Overview">Basic Usage Overview</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-C">C</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Close-the-database">Close the database</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-commit">commit</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-configureODBCDataSource">configureODBCDataSource</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-connection">connection</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-copyright">copyright</a></td><td class="printindex-index-section"><a href="#Copying">Copying</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-D">D</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-database">database</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Database-Configuration">Database Configuration</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Database-Connection">Database Connection</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Database-Operations">Database Operations</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-E">E</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-execute">execute</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-executeSQLScript">executeSQLScript</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Exporting-Data">Exporting Data</a></td><td class="printindex-index-section"><a href="#Exporting-Data">Exporting Data</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-F">F</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-fetch">fetch</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Function-Reference">Function Reference</a></td><td class="printindex-index-section"><a href="#Function-Reference">Function Reference</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-I">I</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Importing-Data">Importing Data</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Installing-and-loading">Installing and loading</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-L">L</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-listDataSources">listDataSources</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Loading">Loading</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-O">O</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-odbc">odbc</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-ODBC-connection">ODBC connection</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Off_002dline-install">Off-line install</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Online-install">Online install</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-R">R</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Read-a-table">Read a table</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-rollback">rollback</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-rowfilter">rowfilter</a></td><td class="printindex-index-section"><a href="#Support-Functions">Support Functions</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-S">S</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-select">select</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlfind">sqlfind</a></td><td class="printindex-index-section"><a href="#ODBC-connection">ODBC connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlinnerjoin">sqlinnerjoin</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlouterjoin">sqlouterjoin</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlread">sqlread</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlupdate">sqlupdate</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlwrite">sqlwrite</a></td><td class="printindex-index-section"><a href="#Exporting-Data">Exporting Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Support-Functions">Support Functions</a></td><td class="printindex-index-section"><a href="#Support-Functions">Support Functions</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-U">U</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-update">update</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-W">W</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-warranty">warranty</a></td><td class="printindex-index-section"><a href="#Copying">Copying</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
 </table>
-<table class="cp-letters-footer-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Index_cp_letter-B"><b>B</b></a>
+<table class="index-letters-footer-printindex cp-letters-footer-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Index_cp_letter-B"><b>B</b></a>
  &nbsp; 
 <a class="summary-letter-printindex" href="#Index_cp_letter-C"><b>C</b></a>
  &nbsp; 
