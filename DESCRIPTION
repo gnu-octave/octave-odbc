@@ -1,13 +1,13 @@
 Name: odbc
-Version: 0.0.7
-Date: 2026-05-24
+Version: 0.0.8
+Date: 2026-12-10
 Author: John Donoghue <john.donoghue@ieee.org>
 Maintainer: John Donoghue <john.donoghue@ieee.org>
 Title: Octave ODBC Toolkit
 Description: Basic Octave implementation for ODBC database functionality
 Categories: Database
 Depends: octave (>= 6.0.0)
-OptionalDepends: datatypes
+OptionalDepends: datatypes (>= 1.6.3)
 #BuildRequires: unixODBC-dev
 SystemRequirements: unixODBC
 License: GPLv3+
