@@ -1426,6 +1426,15 @@ endclassdef
 %!  tbl = db.sqlread("TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
 %!  assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
 %! endif
+%! # data formats
+%! tbl = db.sqlread("TestTable", "DataReturnFormat", "structure");
+%! assert(isstruct(tbl));
+%! if exist("struct2table")
+%!  tbl = db.sqlread("TestTable", "DataReturnFormat", "table");
+%!  assert(istable(tbl));
+%! endif
+%! tbl = db.sqlread("TestTable", "DataReturnFormat", "cellarray");
+%! assert(iscell(tbl));
 
 %!xtest
 %! # test fetch
@@ -1438,6 +1447,15 @@ endclassdef
 %!  tbl = db.fetch("SELECT * FROM TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
 %!  assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
 %! endif
+%! # data formats
+%! tbl = db.fetch("SELECT * FROM TestTable", "DataReturnFormat", "structure");
+%! assert(isstruct(tbl));
+%! if exist("struct2table")
+%!  tbl = db.fetch("SELECT * FROM TestTable", "DataReturnFormat", "table");
+%!  assert(istable(tbl));
+%! endif
+%!  tbl = db.fetch("SELECT * FROM TestTable", "DataReturnFormat", "cellarray");
+%! assert(iscell(tbl));
 
 %!xtest
 %! # test select
